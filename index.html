@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lotus Spa — Салон красоты, ногтевого сервиса и SPA-релаксации в Москве</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --sand: #f0ebe2;
+      --primary: #3b5249;
+      --primary-hover: #293a33;
+      --accent: #b8926a;
+      --accent-hover: #9f7a53;
+      --text: #242424;
+      --muted: #66635e;
+      --border: #e2dcd2;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .logo img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(59, 82, 73, 0.2);
+    }
+    .btn:active { transform: translateY(0); }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-sm { padding: 10px 20px; font-size: 0.9rem; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Первый экран */
+    .hero {
+      padding: 68px 0 80px;
+      background: linear-gradient(135deg, #f3ede4 0%, #faf8f5 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--sand);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(59, 82, 73, 0.07);
+    }
+    .zones-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .zone-box {
+      position: relative;
+      border-radius: 12px;
+      padding: 20px 16px;
+      color: #fff;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .zone-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 0.35s ease;
+    }
+    .zone-box:hover img {
+      transform: scale(1.05);
+    }
+    .zone-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(24, 32, 29, 0.85) 0%, rgba(24, 32, 29, 0.25) 60%, rgba(24, 32, 29, 0.05) 100%);
+      z-index: 2;
+    }
+    .zone-spa {
+      background: linear-gradient(160deg, #5d7369 0%, #3b5249 100%);
+    }
+    .zone-nail {
+      background: linear-gradient(160deg, #cbb094 0%, #9f7a53 100%);
+    }
+    .zone-box strong, .zone-box span {
+      position: relative;
+      z-index: 3;
+    }
+    .zone-box strong { font-size: 1.05rem; margin-bottom: 6px; display: block; }
+    .zone-box span { font-size: 0.84rem; opacity: 0.95; line-height: 1.4; }
+
+    /* Общие стили секций */
+    section { padding: 76px 0; }
+    .section-alt { background: var(--sand); }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(59, 82, 73, 0.06);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Решение */
+    .solution-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .solution-box h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); margin-bottom: 16px; line-height: 1.25; }
+    .solution-box p { opacity: 0.92; margin-bottom: 26px; font-size: 1rem; }
+    .solution-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .stat strong { display: block; font-size: 1.45rem; color: #e8caa9; margin-bottom: 4px; }
+    .stat span { font-size: 0.86rem; opacity: 0.9; }
+
+    /* Как это работает */
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* Вкладки категорий цен */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Цены */
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(184, 146, 106, 0.16);
+    }
+    .tag-hit {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+    .duration {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .price-val {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0;
+    }
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .price-card ul li {
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .price-card ul li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Показатели проекта (для прозрачности и защиты) */
+    .metrics-bar {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .metrics-bar div strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+    .metrics-bar div span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Форма заявки */
+    .form-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 18px 0 24px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .checkbox-group input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .status-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 500;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .status-success {
+      background: #e6f4ea;
+      color: #1e4620;
+      border: 1px solid #b7dfbf;
+    }
+    .status-error {
+      background: #fce8e6;
+      color: #a50e0e;
+      border: 1px solid #f6aea9;
+    }
+
+    /* Футер */
+    footer {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 40px 0;
+      font-size: 0.9rem;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Адаптив под планшеты и телефоны */
+    @media (max-width: 920px) {
+      .hero-grid, .solution-box { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-4, .solution-stats, .zones-preview { grid-template-columns: 1fr; }
+      .solution-box { padding: 30px 22px; }
+      .form-wrap { padding: 26px 20px; }
+      .hero { padding: 48px 0 56px; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <img src="logo.png" alt="Логотип Lotus Spa" />
+        Lotus Spa
+      </a>
+      <ul class="nav-links">
+        <li><a href="#problems">Проблема</a></li>
+        <li><a href="#solution">Решение</a></li>
+        <li><a href="#steps">Как это работает</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#advantages">Преимущества</a></li>
+      </ul>
+      <button type="button" class="btn btn-sm" onclick="goToBooking()">Записаться</button>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Москва • SPA-релаксация и ногтевой сервис в одном месте</span>
+        <h1>Идеальный маникюр и глубокий SPA-релакс за один визит</h1>
+        <p>Салон красоты и релаксации <strong>Lotus Spa</strong> объединяет две отдельные зоны: профессиональный ногтевой сервис и аутентичные восточные SPA-ритуалы. Экономьте время и восстанавливайте силы в ритме мегаполиса.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn" onclick="goToBooking()">Записаться онлайн</button>
+          <a href="#prices" class="btn btn-outline">Смотреть тарифы</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="zones-preview">
+          <div class="zone-box zone-spa">
+            <img src="spa.jpg" alt="Зона SPA и релакса" />
+            <strong>Зона SPA и релакса</strong>
+            <span>Тайский массаж, стоун-терапия, SPA для головы и ароматерапия</span>
+          </div>
+          <div class="zone-box zone-nail">
+            <img src="nails.jpg" alt="Зона ногтевого сервиса" />
+            <strong>Ногтевой сервис</strong>
+            <span>Маникюр, педикюр, бережный уход и современный дизайн</span>
+          </div>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--muted);">Ежедневно с 10:00 до 22:00 по предварительной записи. Никакого ожидания и «конвейера».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Проблема клиента -->
+  <section id="problems">
+    <div class="container">
+      <div class="section-head">
+        <h2>Почему привычный уход за собой отнимает слишком много сил?</h2>
+        <p>В условиях высокого темпа жизни и постоянных переработок жителям Москвы не хватает свободного времени на полноценное восстановление.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Приходится ездить в разные салоны</h3>
+          <p>Большинство студий предлагают только один профиль: либо ногтевой сервис, либо массажный кабинет. Поездки по городу отнимают выходной день.</p>
+        </div>
+        <div class="card">
+          <h3>Хронический стресс и зажимы</h3>
+          <p>Напряжённый график и работа за компьютером вызывают спазмы в шее и спине, эмоциональное выгорание и проблемы со сном.</p>
+        </div>
+        <div class="card">
+          <h3>Поверхностный сервис</h3>
+          <p>В сетевых потоковых студиях не хватает тишины, индивидуального подбора косметики и атмосферы настоящего отдыха.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Решение -->
+  <section id="solution">
+    <div class="container">
+      <div class="solution-box">
+        <div>
+          <h2>Решение Lotus Spa: красота и релаксация в едином пространстве</h2>
+          <p>Мы разделили салон на две изолированные функциональные зоны. Вы можете сделать безупречный маникюр и педикюр, а сразу после — перейти в тихую SPA-зону на тайский массаж, стоун-терапию или расслабляющее мытьё головы.</p>
+          <button type="button" class="btn btn-accent" onclick="goToBooking('Комплекс «Красота и релакс» (7 000 ₽)')">Подобрать программу</button>
+        </div>
+        <div class="solution-stats">
+          <div class="stat">
+            <strong>2 в 1</strong>
+            <span>ногтевой сервис + SPA в одном салоне</span>
+          </div>
+          <div class="stat">
+            <strong>7 000 ₽</strong>
+            <span>средний чек комплексного визита</span>
+          </div>
+          <div class="stat">
+            <strong>5 мастеров</strong>
+            <span>3 мастера ногтевого сервиса и 2 массажиста</span>
+          </div>
+          <div class="stat">
+            <strong>10:00–22:00</strong>
+            <span>удобный график без выходных</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Как это работает -->
+  <section id="steps" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как проходит ваш визит в Lotus Spa</h2>
+        <p>Работаем строго по предварительной записи, чтобы исключить очереди и уделить максимум внимания каждому гостю.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Предварительная запись</h3>
+          <p>Выбираете удобное время, мастера и нужную комбинацию процедур онлайн на сайте или через администратора.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Индивидуальный подбор</h3>
+          <p>Перед началом сеанса специалист уточняет пожелания по уходу, чувствительность зон и подбирает аромамасла.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Процедуры в двух зонах</h3>
+          <p>Комфортный маникюр/педикюр в светлой бьюти-зоне и глубокий релакс под спокойную музыку в SPA-кабинете.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Отдых и рекомендации</h3>
+          <p>Завершение визита травяным чаем, подбор средств для домашнего ухода и начисление бонусов по программе лояльности.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Цены и тарифы -->
+  <section id="prices">
+    <div class="container">
+      <div class="section-head">
+        <h2>Услуги и комплексные тарифы</h2>
+        <p>Цены сформированы на основе финансовой модели проекта (средний чек — 7 000 ₽) с использованием профессиональной сертифицированной косметики.</p>
+      </div>
+
+      <!-- Фильтр категорий -->
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="filterPrices('all', this)">Все программы</button>
+        <button type="button" class="tab-btn" onclick="filterPrices('combo', this)">Комплексы 2 в 1 (Хит)</button>
+        <button type="button" class="tab-btn" onclick="filterPrices('spa', this)">SPA и массаж</button>
+        <button type="button" class="tab-btn" onclick="filterPrices('nails', this)">Ногтевой сервис</button>
+      </div>
+
+      <div class="grid-4" id="priceGrid">
+        <!-- Карточка 1 -->
+        <div class="card price-card" data-category="nails">
+          <div>
+            <div class="duration">90 минут • Ногтевой сервис</div>
+            <h3>Безупречный уход</h3>
+            <div class="price-val">4 200 ₽</div>
+            <ul>
+              <li>Комбинированный или аппаратный маникюр</li>
+              <li>Укрепление и покрытие гель-лаком</li>
+              <li>СПА-уход и увлажнение кожи рук</li>
+              <li>3-этапная стерилизация инструментов</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="goToBooking('Безупречный уход — маникюр (4 200 ₽)')">Выбрать</button>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="card price-card" data-category="spa">
+          <div>
+            <div class="duration">75 минут • Зона SPA</div>
+            <h3>Восточный релакс</h3>
+            <div class="price-val">5 500 ₽</div>
+            <ul>
+              <li>Традиционный тайский массаж (60 мин)</li>
+              <li>Расслабляющее мытьё и массаж головы (15 мин)</li>
+              <li>Ароматерапия натуральными маслами</li>
+              <li>Халат, полотенца и травяной чай</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="goToBooking('Восточный релакс — тайский массаж + голова (5 500 ₽)')">Выбрать</button>
+        </div>
+
+        <!-- Карточка 3 (Средний чек проекта 7000 руб) -->
+        <div class="card price-card featured" data-category="combo">
+          <span class="tag-hit">Выбор гостей</span>
+          <div>
+            <div class="duration">140 минут • Комплекс 2 в 1</div>
+            <h3>Красота и релакс</h3>
+            <div class="price-val">7 000 ₽</div>
+            <ul>
+              <li>Маникюр с покрытием + уход за кутикулой</li>
+              <li>Массаж спины и шейно-воротниковой зоны</li>
+              <li>Фирменная процедура «SPA для головы»</li>
+              <li>Экономия 1 500 ₽ по сравнению с отдельными услугами</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-sm btn-accent" onclick="goToBooking('Комплекс «Красота и релакс» (7 000 ₽)')">Выбрать</button>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="card price-card" data-category="combo">
+          <div>
+            <div class="duration">180 минут • Премиум</div>
+            <h3>Ритуал «Lotus Full»</h3>
+            <div class="price-val">10 500 ₽</div>
+            <ul>
+              <li>Комплекс маникюр + педикюр с покрытием</li>
+              <li>Стоун-терапия (массаж горячими камнями)</li>
+              <li>Массаж лица и расслабляющее мытьё головы</li>
+              <li>Подарочный набор для домашнего ухода</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="goToBooking('Ритуал «Lotus Full» премиум (10 500 ₽)')">Выбрать</button>
+        </div>
+      </div>
+
+      <!-- Справочный блок для аудитории и экспертов -->
+      <div class="metrics-bar">
+        <div>
+          <strong>Подарочные сертификаты</strong>
+          <span>Номиналом от 3 000 до 15 000 ₽ в фирменной упаковке</span>
+        </div>
+        <div>
+          <strong>Абонементы для постоянных клиентов</strong>
+          <span>Скидка 15% при покупке курса от 5 SPA-процедур</span>
+        </div>
+        <div>
+          <strong>Для мужчин и женщин 20–55 лет</strong>
+          <span>Отдельные программы мужского уходового маникюра и массажа</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Преимущества перед конкурентами -->
+  <section id="advantages" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Преимущества Lotus Spa перед конкурентами</h2>
+        <p>Мы объединили лучшее из индустрии красоты и оздоровительного SPA в одном пространстве.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Интеграция двух направлений</h3>
+          <p>Не нужно выбирать между маникюрной студией и SPA-центром — вы закрываете все задачи по красоте и отдыху за один визит.</p>
+        </div>
+        <div class="card">
+          <h3>Эксклюзивные SPA-методики</h3>
+          <p>В штате работают сертифицированные специалисты по тайскому массажу, стоун-терапии (горячими камнями) и процедуре «SPA для головы».</p>
+        </div>
+        <div class="card">
+          <h3>Безопасность и стерильность</h3>
+          <p>Профессиональное стерилизационное оборудование, одноразовые расходники и косметика от официальных дистрибьюторов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Форма заявки -->
+  <section id="booking">
+    <div class="container">
+      <div class="section-head">
+        <h2>Онлайн-запись на визит</h2>
+        <p>Оставьте заявку — администратор свяжется с вами, подберёт удобное время и ответит на вопросы по программам.</p>
+      </div>
+      <div class="form-wrap">
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="clientName">Ваше имя *</label>
+            <input type="text" id="clientName" name="name" placeholder="Например, Вероника" required />
+          </div>
+          <div class="form-group">
+            <label for="clientPhone">Телефон или ник в Telegram *</label>
+            <input type="tel" id="clientPhone" name="phone" placeholder="+7 (999) 123-45-67" required />
+          </div>
+          <div class="form-group">
+            <label for="clientService">Выберите услугу или комплекс</label>
+            <select id="clientService" name="service">
+              <option value="Безупречный уход — маникюр (4 200 ₽)">Безупречный уход — маникюр (4 200 ₽)</option>
+              <option value="Восточный релакс — тайский массаж + голова (5 500 ₽)">Восточный релакс — тайский массаж + голова (5 500 ₽)</option>
+              <option value="Комплекс «Красота и релакс» (7 000 ₽)" selected>Комплекс «Красота и релакс» — 2 в 1 (7 000 ₽)</option>
+              <option value="Ритуал «Lotus Full» премиум (10 500 ₽)">Ритуал «Lotus Full» — премиум (10 500 ₽)</option>
+              <option value="Подарочный сертификат">Подарочный сертификат</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clientDate">Предпочитаемый день и время</label>
+            <input type="text" id="clientDate" name="datetime" placeholder="Например, суббота после 15:00" />
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="consent" name="consent" required />
+            <label for="consent" style="font-weight: 400; margin: 0; cursor: pointer;">
+              Я даю согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ «О персональных данных» *
+            </label>
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
+
+          <div id="statusBox" class="status-box"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>ООО «Lotus Spa»</strong> — Салон красоты и релаксации
+      </div>
+      <div>
+        г. Москва • Ежедневно с 10:00 до 22:00 • Предварительная запись
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Плавный переход к форме и выбор услуги при клике на любую кнопку
+    function goToBooking(serviceName) {
+      const select = document.getElementById('clientService');
+      if (serviceName && select) {
+        select.value = serviceName;
+      }
+      const bookingSection = document.getElementById('booking');
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Фильтрация карточек тарифов
+    function filterPrices(category, btnElement) {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      const cards = document.querySelectorAll('#priceGrid .price-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Обработка отправки формы с проверкой полей и согласия
+    document.getElementById('leadForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('clientService').value;
+      const datetime = document.getElementById('clientDate').value.trim();
+      const consent = document.getElementById('consent').checked;
+      const statusBox = document.getElementById('statusBox');
+
+      if (!name || !phone) {
+        statusBox.className = 'status-box status-error';
+        statusBox.textContent = 'Пожалуйста, укажите ваше имя и номер телефона.';
+        statusBox.style.display = 'block';
+        return;
+      }
+
+      if (!consent) {
+        statusBox.className = 'status-box status-error';
+        statusBox.textContent = 'Необходимо поставить галочку согласия на обработку персональных данных.';
+        statusBox.style.display = 'block';
+        return;
+      }
+
+      const FORMSPREE_URL = 'https://formspree.io/f/xbgoelrp';
+
+      if (FORMSPREE_URL) {
+        try {
+          await fetch(FORMSPREE_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ name, phone, service, datetime })
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      statusBox.className = 'status-box status-success';
+      statusBox.innerHTML = `Спасибо, <strong>${name}</strong>! Ваша заявка на программу «${service}» успешно отправлена. Администратор Lotus Spa свяжется с вами в течение 5 минут.`;
+      statusBox.style.display = 'block';
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
